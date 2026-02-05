@@ -1,0 +1,9 @@
+#Types of Middkewares
+-Global Middleware
+=one 
+-predefined
+-Error
+
+(err, req, res, next)
+
+request -> Middleware -> Route -> Response

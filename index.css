@@ -1,0 +1,150 @@
+/* Global Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Root Container */
+#root {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Main Heading Style */
+#heading {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    padding: 25px 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+/* Parent Container */
+#parent {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    animation: fadeInUp 1s ease-out;
+}
+
+/* Child Containers */
+#child1,
+#child2 {
+    flex: 1;
+    min-width: 280px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#child1:hover,
+#child2:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+#child1 {
+    border-left: 4px solid #667eea;
+}
+
+#child2 {
+    border-left: 4px solid #764ba2;
+}
+
+/* Child Headings */
+#child1 h1,
+#child2 h1 {
+    font-size: 1.3rem;
+    color: #e0e0e0;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+#child1 h1:hover,
+#child2 h1:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    transform: translateX(5px);
+}
+
+#child1 h1:first-child {
+    border-left: 3px solid #667eea;
+}
+
+#child1 h1:last-child {
+    border-left: 3px solid #5a67d8;
+}
+
+/* Second child's headings - Purple accent */
+#child2 h1:first-child {
+    border-left: 3px solid #764ba2;
+}
+
+#child2 h1:last-child {
+    border-left: 3px solid #9f7aea;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    #heading {
+        font-size: 1.8rem;
+        padding: 20px 25px;
+    }
+
+    #child1 h1,
+    #child2 h1 {
+        font-size: 1.1rem;
+    }
+}
